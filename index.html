@@ -27,7 +27,7 @@ body{margin:0;min-height:100vh;color:var(--text);background:radial-gradient(1200
 .wrap{max-width:980px;margin:0 auto;padding:22px 16px 56px}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
 .brand{display:flex;align-items:center;gap:12px}
-.logo{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 6px 18px rgba(79,70,229,.35)}
+.logo{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 6px 18px color-mix(in srgb,var(--accent) 35%,transparent)}
 .brand h1{font-size:1.15rem;margin:0;line-height:1.2;letter-spacing:-.01em}
 .brand p{margin:0;color:var(--muted);font-size:.85rem}
 svg{width:1.15em;height:1.15em;flex:none}
@@ -44,9 +44,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:600;transition:transform .12s,box-shadow .15s,background .15s}
 .btn:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
 .btn:active{transform:translateY(0) scale(.98)}
-.btn.primary{border-color:transparent;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2))}
-:root[data-theme="dark"] .btn.primary{color:#0c0e15}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn.primary{color:#0c0e15}}
+.btn.primary{border-color:transparent;color:var(--accent-t);background:linear-gradient(135deg,var(--accent),var(--accent2))}
 button:focus-visible,input:focus-visible,.item:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .addr{position:relative;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
 .addr[hidden]{display:none}
@@ -61,14 +59,14 @@ button:focus-visible,input:focus-visible,.item:focus-visible{outline:2px solid v
 .chip{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-size:.85rem;font-weight:600}
 .chip.done{color:var(--ok);border-color:var(--ok)}
 #copyAddr{position:relative;overflow:hidden;gap:9px;padding:11px 20px;border-radius:12px;border:0;font-size:.98rem;font-weight:700;color:var(--accent-t);
-  background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 8px 20px rgba(79,70,229,.32);animation:chipPulse 2.2s ease-in-out infinite;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 8px 20px color-mix(in srgb,var(--accent) 32%,transparent);animation:chipPulse 2.2s ease-in-out infinite;
   transition:transform .15s,background .25s,box-shadow .2s}
 #copyAddr svg{width:1.3em;height:1.3em}
 #copyAddr::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:chipShine 3s ease-in-out infinite}
 #copyAddr:hover{transform:translateY(-2px) scale(1.03)}
 #copyAddr:active{transform:scale(.96)}
 #copyAddr.done{color:#fff;background:var(--ok);border:0;box-shadow:0 8px 20px rgba(22,163,74,.35);animation:bump .4s}
-@keyframes chipPulse{50%{box-shadow:0 8px 28px rgba(124,58,237,.5),0 0 0 5px color-mix(in srgb,var(--accent) 14%,transparent)}}
+@keyframes chipPulse{50%{box-shadow:0 8px 28px color-mix(in srgb,var(--accent2) 50%,transparent),0 0 0 5px color-mix(in srgb,var(--accent) 14%,transparent)}}
 @keyframes chipShine{0%,55%{left:-60%}100%{left:140%}}
 @media (prefers-reduced-motion:reduce){.addr code,#copyAddr,#copyAddr::after{animation:none}}
 .hist{display:inline-flex}
@@ -101,9 +99,7 @@ button:focus-visible,input:focus-visible,.item:focus-visible{outline:2px solid v
 .code.flash .d{animation:pop .5s ease both}
 @keyframes rise{from{opacity:0;transform:translateY(12px) scale(.9)}to{opacity:1;transform:none}}
 @keyframes pop{40%{transform:scale(1.12);background:color-mix(in srgb,var(--ok) 25%,var(--soft))}}
-.copy{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:170px;padding:13px 26px;border:0;border-radius:13px;font-weight:700;font-size:1rem;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 8px 20px rgba(79,70,229,.3);transition:transform .15s,background .25s,box-shadow .2s}
-:root[data-theme="dark"] .copy{color:#0c0e15}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .copy{color:#0c0e15}}
+.copy{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:170px;padding:13px 26px;border:0;border-radius:13px;font-weight:700;font-size:1rem;color:var(--accent-t);background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 8px 20px color-mix(in srgb,var(--accent) 30%,transparent);transition:transform .15s,background .25s,box-shadow .2s}
 .copy:hover{transform:translateY(-2px)}
 .copy:active{transform:scale(.97)}
 .copy .ic{position:relative;width:1.25em;height:1.25em;flex:none}
@@ -158,16 +154,56 @@ pre.txt{margin:0;padding:16px;overflow-wrap:anywhere;white-space:pre-wrap;word-b
 .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);opacity:0;pointer-events:none;background:var(--text);color:var(--bg);padding:10px 18px;border-radius:99px;font-weight:600;font-size:.9rem;box-shadow:var(--shadow);transition:all .3s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* ---- TempMail+ colour scheme (teal) ---- */
+:root[data-svc="tmp"]:not([data-theme="dark"]){
+  --bg:#f0f7f7;--bg2:#dff0ef;--card:#ffffff;--text:#0f1f24;--muted:#58707a;--line:#d9e8e8;
+  --accent:#0f766e;--accent2:#0e7490;--accent-t:#fff;--soft:#e4f5f3;
+}
+@media (prefers-color-scheme:dark){:root[data-svc="tmp"]:not([data-theme="light"]){
+  --bg:#071211;--bg2:#0b1b1a;--card:#0f1e1e;--text:#e5f3f1;--muted:#86a3a0;--line:#1c3332;
+  --accent:#2dd4bf;--accent2:#22d3ee;--accent-t:#04211e;--soft:#11302d;
+}}
+:root[data-svc="tmp"][data-theme="dark"]{
+  --bg:#071211;--bg2:#0b1b1a;--card:#0f1e1e;--text:#e5f3f1;--muted:#86a3a0;--line:#1c3332;
+  --accent:#2dd4bf;--accent2:#22d3ee;--accent-t:#04211e;--soft:#11302d;
+}
+body,.card,.field,.btn,.icon-btn,.item,.code .d{transition:background-color .35s,border-color .35s,color .35s}
+[hidden]{display:none!important}
+.field select{border:0;background:transparent;color:var(--text);font:inherit;font-weight:600;padding:13px 12px 13px 0;outline:none;max-width:160px;cursor:pointer;min-width:0}
+.field select option{background:var(--card);color:var(--text)}
+.field .at{padding:0 4px 0 0;color:var(--muted)}
+.more{display:block;width:calc(100% - 24px);margin:10px 12px;padding:9px;border:1px dashed var(--line);border-radius:10px;background:none;color:var(--accent);font-weight:600}
+.hright{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+/* service switch */
+.svc{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;padding:3px;border:1px solid var(--line);border-radius:13px;background:var(--card);box-shadow:var(--shadow);font-size:.86rem;font-weight:700}
+.svc-ind{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 4px 14px color-mix(in srgb,var(--accent) 40%,transparent);transition:transform .35s cubic-bezier(.3,1.3,.5,1)}
+:root[data-svc="tmp"] .svc-ind{transform:translateX(100%)}
+.svc-b{position:relative;z-index:1;border:0;background:none;padding:8px 16px;border-radius:10px;color:var(--muted);white-space:nowrap;transition:color .25s}
+.svc-b:hover{color:var(--text)}
+.svc-b[aria-pressed="true"]{color:var(--accent-t)}
+.svc-b:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:560px){header{flex-wrap:wrap}.hright{width:100%;justify-content:space-between}}
+/* history rows */
+.hist-row{display:flex;align-items:center}
+.hist-row .hist-item{flex:1;width:auto;min-width:0}
+.hist-del{flex:none;width:34px;height:34px;border:0;border-radius:8px;background:none;color:var(--muted);font-size:.95rem}
+.hist-del:hover{color:var(--err);background:var(--soft)}
+.hist-clear{display:block;width:100%;margin-top:4px;padding:10px;border:0;border-top:1px solid var(--line);background:none;color:var(--err);font-weight:600;border-radius:0 0 9px 9px}
 </style>
+<script>try{var _h=decodeURIComponent(location.hash.slice(1)),_s=localStorage.getItem("svc");if(_h.indexOf("@")>0)_s=/@mailforspam\.com$/i.test(_h)?"mfs":"tmp";else if(_h)_s="mfs";if(_s==="tmp")document.documentElement.setAttribute("data-svc","tmp")}catch(e){}</script>
 </head>
 <body>
 <div class="wrap">
   <header>
     <div class="brand">
-      <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 8 9 6 9-6"/></svg></div>
-      <div><h1>MailForSpam</h1><p>Instant inbox &amp; one-click verification codes</p></div>
+      <div class="logo" id="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 8 9 6 9-6"/></svg></div>
+      <div><h1 id="brandName">MailForSpam</h1><p id="brandTag">Instant inbox &amp; one-click verification codes</p></div>
     </div>
-    <button class="icon-btn" id="theme" aria-label="Toggle theme" title="Toggle theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    <div class="hright">
+      <nav class="svc" aria-label="Choose mail service"><i class="svc-ind" aria-hidden="true"></i><button type="button" class="svc-b" data-s="mfs" aria-pressed="true">MailForSpam</button><button type="button" class="svc-b" data-s="tmp" aria-pressed="false">TempMail+</button></nav>
+  <button class="icon-btn" id="theme" aria-label="Toggle theme" title="Toggle theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    </div>
   </header>
 
   <section class="card pad" aria-label="Create inbox">
@@ -175,7 +211,7 @@ pre.txt{margin:0;padding:16px;overflow-wrap:anywhere;white-space:pre-wrap;word-b
     <div class="row">
       <div class="field">
         <input id="user" type="text" placeholder="Enter a username or generate one" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Username">
-        <span>@mailforspam.com</span>
+        <span id="fixedDom">@mailforspam.com</span><span class="at" id="atSign" hidden>@</span><select id="domain" aria-label="Domain" hidden><option value="mailto.plus">mailto.plus</option><option value="fexpost.com">fexpost.com</option><option value="fexbox.org">fexbox.org</option><option value="mailbox.in.ua">mailbox.in.ua</option><option value="rover.info">rover.info</option><option value="fextemp.com">fextemp.com</option><option value="any.pink">any.pink</option><option value="merepost.com">merepost.com</option><option value="random">Random domain</option></select>
       </div>
       <button class="btn" id="rand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1"/><circle cx="15.5" cy="15.5" r="1"/><circle cx="12" cy="12" r="1"/></svg>Random</button>
       <button class="btn primary" id="get"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Get Email</button>
@@ -206,15 +242,23 @@ pre.txt{margin:0;padding:16px;overflow-wrap:anywhere;white-space:pre-wrap;word-b
 <script>
 (function(){
   "use strict";
-  // Cloudflare Worker proxy (adds the CORS headers the API does not send)
+  // Cloudflare Worker proxy (adds the CORS headers the APIs do not send)
   var API_BASE = "https://shy-bird-854f.zakaria-nahid9999.workers.dev";
-  var DOMAIN = "mailforspam.com";
-  var POLL_MS = 3000;
-  var HIST_KEY = "mfs-history", HIST_MAX = 10;
+  var MFS_DOMAIN = "mailforspam.com";
+  var TMP_DOMAINS = ["mailto.plus","fexpost.com","fexbox.org","mailbox.in.ua","rover.info","fextemp.com","any.pink","merepost.com"];
+  var POLL_MS = 3000, PAGE = 20, HIST_MAX = 10;
+  var SVC = {
+    mfs:{title:"MailForSpam – Instant Inbox & Verification Codes",name:"MailForSpam",tag:"Instant inbox & one-click verification codes",key:"mfs-history",ph:"Enter a username or generate one",
+      logo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 8 9 6 9-6"/></svg>'},
+    tmp:{title:"TempMail+ Inbox – Instant Verification Codes",name:"TempMail+ Inbox",tag:"Disposable inbox & one-click verification codes",key:"tmp-recent-v1",ph:"Username or generate one",
+      logo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>'}
+  };
+  var svc = "mfs";
 
   var $ = function(id){return document.getElementById(id)};
-  var userEl=$("user"), listEl=$("list"), viewEl=$("view"), otpEl=$("otp");
-  var email="", seen={}, mails=[], details={}, scanCache={}, activeId=null, timer=null, busy=false, gen=0, otpKey=null, otpBusy=false, curFrame=null;
+  var userEl=$("user"), domEl=$("domain"), listEl=$("list"), viewEl=$("view"), otpEl=$("otp"), root=document.documentElement;
+  var email="", seen={}, byId={}, mails=[], details={}, scanCache={}, activeId=null, timer=null, busy=false, gen=0,
+      otpKey=null, otpBusy=false, curFrame=null, hasMore=false, extraLoaded=false, firstLoad=true;
 
   var ICON_COPY='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>';
   var ICON_OK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
@@ -292,13 +336,9 @@ pre.txt{margin:0;padding:16px;overflow-wrap:anywhere;white-space:pre-wrap;word-b
     if(v.indexOf("@")>-1) v=v.split("@")[0];
     return /^[a-z0-9._+-]+$/.test(v)?v:"";
   }
-  function getJson(path){
-    return fetch(API_BASE+path,{headers:{"Accept":"application/json"}}).then(function(r){
-      if(!r.ok) throw new Error("HTTP "+r.status);
-      return r.json();
-    });
-  }
-  function ago(s){
+
+  // ---- time helpers ----
+  function agoIso(s){
     var d=new Date(s); if(isNaN(d)) return "";
     var sec=Math.max(0,(Date.now()-d.getTime())/1000);
     if(sec<10) return "just now";
@@ -307,7 +347,11 @@ pre.txt{margin:0;padding:16px;overflow-wrap:anywhere;white-space:pre-wrap;word-b
     if(sec<86400) return Math.floor(sec/3600)+" h ago";
     return d.toLocaleDateString();
   }
-  function fmtDate(s){try{return new Date(s).toLocaleString()}catch(e){return s||""}}
+  function ago(s){return svc==="tmp"?(s||""):agoIso(s)}
+  function fmtDate(s){
+    if(svc==="tmp") return s||"";
+    try{return new Date(s).toLocaleString()}catch(e){return s||""}
+  }
   function setStatus(txt,kind){
     $("state").textContent=txt; $("dot").className="dot"+(kind?" "+kind:"");
   }
@@ -373,6 +417,59 @@ pre.txt{margin:0;padding:16px;overflow-wrap:anywhere;white-space:pre-wrap;word-b
     meta.appendChild(v);tx.appendChild(meta);
   }
 
+
+  // ---- API: MailForSpam ----
+  function getJson(path){
+    return fetch(API_BASE+path,{headers:{"Accept":"application/json"}}).then(function(r){
+      if(!r.ok) throw new Error("HTTP "+r.status);
+      return r.json();
+    });
+  }
+  function mfsFetchAll(){
+    var base="/api/mailboxes/"+encodeURIComponent(email)+"/emails?page_size=100&sort_by=date&sort_order=desc&page=";
+    return getJson(base+1).then(function(first){
+      var all=(first.emails||[]).slice(), pages=first.total_pages||0, chain=Promise.resolve();
+      for(var p=2;p<=pages;p++){(function(p){chain=chain.then(function(){
+        return getJson(base+p).then(function(r){all=all.concat(r.emails||[])});
+      })})(p)}
+      return chain.then(function(){return all});
+    });
+  }
+
+  // ---- API: TempMail.Plus ----
+  function api(path){
+    return fetch(API_BASE+path,{headers:{"Accept":"application/json"}}).then(function(r){
+      if(!r.ok){var he=new Error("HTTP "+r.status);he.http=r.status;throw he}
+      return r.json().catch(function(){var be=new Error("Unexpected response");be.bad=1;throw be});
+    }).then(function(d){
+      if(d&&(d.err||d.result===false)){
+        var c=d.err&&d.err.code, e=new Error((c===1021||c===1022)?"PIN-protected inbox":"Service error");
+        e.code=c; throw e;
+      }
+      return d;
+    });
+  }
+  function listPage(lastId){
+    return api("/api/mails?email="+encodeURIComponent(email)+"&first_id=0&limit="+PAGE+"&epin="+(lastId?"&last_id="+encodeURIComponent(lastId):""));
+  }
+  function normItem(i){return {id:String(i.mail_id),sender:i.from_mail||"",name:i.from_name||"",subject:i.subject||"",date:i.time||""}}
+  function tmpDetail(id){
+    return api("/api/mails/"+encodeURIComponent(id)+"?email="+encodeURIComponent(email)+"&epin=").then(function(d){
+      return {id:String(d.mail_id||id),sender:d.from_mail||"",sender_name:d.from_name||"",
+        receiver:Array.isArray(d.to)?d.to.join(", "):String(d.to||""),subject:d.subject||"",date:d.date||"",
+        body_html:d.html||"",body_text:d.text||""};
+    });
+  }
+  function merge(items){
+    var fresh={},n=0;
+    items.forEach(function(i){var m=normItem(i);if(!byId[m.id]){byId[m.id]=m;fresh[m.id]=1;n++}});
+    mails=Object.keys(byId).map(function(k){return byId[k]}).sort(function(a,b){return Number(b.id)-Number(a.id)});
+    return {fresh:fresh,added:n};
+  }
+  function getDetail(id){
+    return svc==="tmp"?tmpDetail(id):getJson("/api/mailboxes/"+encodeURIComponent(email)+"/emails/"+encodeURIComponent(id));
+  }
+
   // Scan newest → oldest and show the code from the most recent email that contains one.
   function updateOtp(g){
     if(!mails.length){
@@ -393,7 +490,7 @@ pre.txt{margin:0;padding:16px;overflow-wrap:anywhere;white-space:pre-wrap;word-b
       if(i>=lim) return finish(null);
       var id=mails[i].id, c=scanCache[id];
       if(c){ if(c.code) return finish(c); i++; return step(); }
-      return getJson("/api/mailboxes/"+encodeURIComponent(email)+"/emails/"+encodeURIComponent(id)).then(function(m){
+      return getDetail(id).then(function(m){
         if(g!==gen) return;
         details[id]=m;
         var code=extractOtp(m.subject,[m.body_text||"",htmlToText(m.body_html||"")]);
@@ -414,12 +511,26 @@ pre.txt{margin:0;padding:16px;overflow-wrap:anywhere;white-space:pre-wrap;word-b
       var b=document.createElement("button");
       b.className="item"+(m.id===activeId?" active":"")+(newIds&&newIds[m.id]?" new":"");
       var s=document.createElement("div");s.className="s";s.textContent=m.subject||"(no subject)";
-      var f=document.createElement("div");f.className="f";f.textContent=m.sender||"";
+      var f=document.createElement("div");f.className="f";
+      f.textContent=svc==="tmp"?(m.name&&m.name!==m.sender?m.name+" · ":"")+m.sender:(m.sender||"");
       var d=document.createElement("div");d.className="d";d.setAttribute("data-ago",m.date||"");d.textContent=ago(m.date);
       b.appendChild(s);b.appendChild(f);b.appendChild(d);
       b.addEventListener("click",function(){openMail(m.id)});
       listEl.appendChild(b);
     });
+    if(svc==="tmp"&&hasMore){
+      var mb=document.createElement("button");mb.className="more";mb.textContent="Load older emails";
+      mb.addEventListener("click",function(){loadMore(mb)});
+      listEl.appendChild(mb);
+    }
+  }
+  function loadMore(btn){
+    if(!mails.length) return;
+    btn.disabled=true; var g=gen, last=mails[mails.length-1].id;
+    listPage(last).then(function(d){
+      if(g!==gen) return;
+      merge(d.mail_list||[]); hasMore=!!d.more; extraLoaded=true; renderList();
+    }).catch(function(){toast("Could not load more");btn.disabled=false});
   }
   function fitFrame(fr){
     try{
@@ -459,12 +570,13 @@ pre.txt{margin:0;padding:16px;overflow-wrap:anywhere;white-space:pre-wrap;word-b
       var pre=document.createElement("pre");pre.className="txt";pre.textContent=m.body_text||"(empty)";viewEl.appendChild(pre);
     }
   }
+
   function openMail(id){
     activeId=id; renderList();
     var g=gen;
     if(details[id]){showMail(details[id]);return}
     viewEl.innerHTML='<div class="empty">Loading…</div>';
-    getJson("/api/mailboxes/"+encodeURIComponent(email)+"/emails/"+encodeURIComponent(id)).then(function(m){
+    getDetail(id).then(function(m){
       if(g!==gen) return;
       details[id]=m; if(activeId===id) showMail(m);
     }).catch(function(e){
@@ -473,20 +585,11 @@ pre.txt{margin:0;padding:16px;overflow-wrap:anywhere;white-space:pre-wrap;word-b
     });
   }
 
-  function fetchAll(){
-    var base="/api/mailboxes/"+encodeURIComponent(email)+"/emails?page_size=100&sort_by=date&sort_order=desc&page=";
-    return getJson(base+1).then(function(first){
-      var all=(first.emails||[]).slice(), pages=first.total_pages||0, chain=Promise.resolve();
-      for(var p=2;p<=pages;p++){(function(p){chain=chain.then(function(){
-        return getJson(base+p).then(function(r){all=all.concat(r.emails||[])});
-      })})(p)}
-      return chain.then(function(){return all});
-    });
-  }
-  function poll(){
+  // ---- polling (every 3 s) ----
+  function pollMfs(){
     if(busy||!email) return;
     busy=true; var g=gen;
-    fetchAll().then(function(all){
+    mfsFetchAll().then(function(all){
       if(g!==gen) return;
       var fresh={}, added=0;
       all.forEach(function(m){ if(!seen[m.id]){seen[m.id]=1;fresh[m.id]=1;added++} });
@@ -501,33 +604,67 @@ pre.txt{margin:0;padding:16px;overflow-wrap:anywhere;white-space:pre-wrap;word-b
       setStatus("Connection problem · retrying","err");
     }).then(function(){ if(g===gen) busy=false; });
   }
-
-  // ---- previous addresses (last 10) ----
-  function histLoad(){
-    try{var a=JSON.parse(localStorage.getItem(HIST_KEY)||"[]");
-      return Array.isArray(a)?a.filter(function(x){return x&&typeof x.u==="string"}).slice(0,HIST_MAX):[]}catch(e){return []}
+  function pollTmp(){
+    if(busy||!email||document.hidden) return;
+    busy=true; var g=gen;
+    listPage(0).then(function(d){
+      if(g!==gen) return;
+      var r=merge(d.mail_list||[]);
+      if(!extraLoaded) hasMore=!!d.more;
+      if(r.added||firstLoad||!listEl.querySelector(".item")) renderList(firstLoad?null:r.fresh);
+      firstLoad=false;
+      setStatus("Live");
+      return updateOtp(g);
+    }).catch(function(e){
+      if(g!==gen) return;
+      if(window.console)console.warn("Inbox check failed:",e);
+      setStatus(e.code?e.message:e.http?"Connection issue (HTTP "+e.http+")":e.bad?"Unexpected response from service":(e instanceof TypeError)?"Network or CORS blocked":e.message==="Service error"?"Service error":"Reconnecting…","err");
+    }).then(function(){ if(g===gen) busy=false; });
   }
-  function histSave(u){
-    var a=histLoad().filter(function(x){return x.u!==u});
-    a.unshift({u:u,t:new Date().toISOString()});
-    a=a.slice(0,HIST_MAX);
-    try{localStorage.setItem(HIST_KEY,JSON.stringify(a))}catch(e){}
-    histRender();
+  function poll(){ return svc==="tmp"?pollTmp():pollMfs(); }
+
+  // ---- previous addresses (last 10 per service, stored in this browser only) ----
+  function histLoad(){
+    try{
+      var a=JSON.parse(localStorage.getItem(SVC[svc].key)||"[]"); if(!Array.isArray(a)) return [];
+      return a.map(function(x){
+        if(!x) return null;
+        if(typeof x.e==="string") return {e:x.e,t:x.t};
+        if(typeof x.u==="string") return {e:x.u+"@"+MFS_DOMAIN,t:x.t};
+        return null;
+      }).filter(Boolean).slice(0,HIST_MAX);
+    }catch(e){return []}
+  }
+  function histStore(a){try{localStorage.setItem(SVC[svc].key,JSON.stringify(a.slice(0,HIST_MAX)))}catch(e){}}
+  function histSave(e){
+    var a=histLoad().filter(function(x){return x.e!==e}); a.unshift({e:e,t:Date.now()});
+    histStore(a); histRender();
   }
   function histClose(){$("histMenu").hidden=true;$("histBtn").setAttribute("aria-expanded","false")}
   function histRender(){
     var a=histLoad(), menu=$("histMenu");
     $("hist").hidden=!a.length;
+    if(!a.length) histClose();
     menu.innerHTML="";
     var h=document.createElement("div");h.className="hist-h";h.textContent="Previous emails";menu.appendChild(h);
     a.forEach(function(x){
-      var b=document.createElement("button");b.type="button";b.className="hist-item"+(email===x.u+"@"+DOMAIN?" cur":"");
-      var n=document.createElement("b");n.textContent=x.u+"@"+DOMAIN;
-      var t=document.createElement("small");t.setAttribute("data-ago",x.t);t.textContent=ago(x.t);
+      var row=document.createElement("div");row.className="hist-row";
+      var b=document.createElement("button");b.type="button";b.className="hist-item"+(email===x.e?" cur":"");
+      var n=document.createElement("b");n.textContent=x.e;
+      var t=document.createElement("small");t.setAttribute("data-hago",x.t||"");t.textContent=x.t?agoIso(x.t):"";
       b.appendChild(n);b.appendChild(t);
-      b.addEventListener("click",function(){histClose();userEl.value=x.u;start()});
-      menu.appendChild(b);
+      b.addEventListener("click",function(){histClose();loadAddr(x.e)});
+      var d=document.createElement("button");d.type="button";d.className="hist-del";d.textContent="✕";d.setAttribute("aria-label","Remove "+x.e);
+      d.addEventListener("click",function(ev){
+        ev.stopPropagation();
+        histStore(histLoad().filter(function(y){return y.e!==x.e}));
+        histRender(); if(!histLoad().length) syncIdle();
+      });
+      row.appendChild(b);row.appendChild(d);menu.appendChild(row);
     });
+    var c=document.createElement("button");c.type="button";c.className="hist-clear";c.textContent="Clear all";
+    c.addEventListener("click",function(ev){ev.stopPropagation();histStore([]);histRender();syncIdle()});
+    menu.appendChild(c);
   }
   $("histBtn").addEventListener("click",function(e){
     e.stopPropagation();
@@ -537,26 +674,75 @@ pre.txt{margin:0;padding:16px;overflow-wrap:anywhere;white-space:pre-wrap;word-b
   document.addEventListener("click",function(e){if(!$("hist").contains(e.target))histClose()});
   document.addEventListener("keydown",function(e){if(e.key==="Escape")histClose()});
 
-  function start(){
-    var u=cleanUser(userEl.value);
-    if(!u){toast("Use only a–z, 0–9, . _ + -");userEl.focus();return}
-    userEl.value=u; gen++; busy=false; otpBusy=false; otpKey=null; curFrame=null;
+  // ---- opening an inbox ----
+  function openInbox(full){
+    gen++; busy=false; otpBusy=false; otpKey="wait"; curFrame=null; extraLoaded=false; hasMore=false; firstLoad=true;
     if(timer) clearInterval(timer);
-    email=u+"@"+DOMAIN; seen={}; mails=[]; details={}; scanCache={}; activeId=null;
-    $("addrText").textContent=email; $("addr").classList.remove("pre"); $("addr").hidden=false;
-    $("count").textContent="0";
+    email=full; seen={}; byId={}; mails=[]; details={}; scanCache={}; activeId=null;
+    $("addrText").textContent=email; $("addr").classList.remove("pre"); $("addr").hidden=false; $("count").textContent="0";
     viewEl.innerHTML='<div class="empty">Select an email to read it here.</div>';
     listEl.innerHTML='<div class="empty">Checking inbox…</div>';
-    otpKey="wait";otpState("wait","Waiting for a verification email…","The code appears here the moment it arrives.");
+    otpState("wait","Waiting for a verification email…","The code appears here the moment it arrives.");
     setStatus("Connecting…");
-    histSave(u);
+    histSave(email);
     poll(); timer=setInterval(poll,POLL_MS);
-    try{history.replaceState(null,"","#"+u)}catch(e){}
+    try{history.replaceState(null,"","#"+(svc==="tmp"?encodeURIComponent(email):email.split("@")[0]))}catch(e){}
+  }
+  function start(){
+    var raw=userEl.value.trim().toLowerCase();
+    if(svc==="tmp"){
+      if(raw.indexOf("@")>-1){var p=raw.split("@"); raw=p[0]; if(TMP_DOMAINS.indexOf(p[1])>-1) domEl.value=p[1]}
+      var u=raw?cleanUser(raw):randomUser(10);
+      if(!u){toast("Use only a–z, 0–9, . _ + -");userEl.focus();return}
+      var d=domEl.value; if(d==="random") d=TMP_DOMAINS[Math.floor(Math.random()*TMP_DOMAINS.length)];
+      userEl.value=u; domEl.value=d; openInbox(u+"@"+d);
+    }else{
+      var m=raw?cleanUser(raw):randomUser(12);
+      if(!m){toast("Use only a–z, 0–9, . _ + -");userEl.focus();return}
+      userEl.value=m; openInbox(m+"@"+MFS_DOMAIN);
+    }
+  }
+  function loadAddr(full){
+    var p=full.split("@"); userEl.value=p[0];
+    if(svc==="tmp"&&TMP_DOMAINS.indexOf(p[1])>-1) domEl.value=p[1];
+    openInbox(full);
   }
 
-  $("rand").addEventListener("click",function(){userEl.value=randomUser(12)});
-  $("get").addEventListener("click",function(){ if(!userEl.value.trim()) userEl.value=randomUser(12); start(); });
-  userEl.addEventListener("keydown",function(e){if(e.key==="Enter")$("get").click()});
+  // ---- idle screen & service switching ----
+  function syncIdle(){
+    if(email) return;
+    if(histLoad().length){$("addr").classList.add("pre");$("addr").hidden=false}
+    else{$("addr").classList.remove("pre");$("addr").hidden=true}
+  }
+  function applySvc(){
+    var c=SVC[svc], tmp=svc==="tmp";
+    if(tmp) root.setAttribute("data-svc","tmp"); else root.removeAttribute("data-svc");
+    try{localStorage.setItem("svc",svc)}catch(e){}
+    document.title=c.title; $("brandName").textContent=c.name; $("brandTag").textContent=c.tag; $("logo").innerHTML=c.logo;
+    $("fixedDom").hidden=tmp; $("atSign").hidden=!tmp; domEl.hidden=!tmp; userEl.placeholder=c.ph;
+    Array.prototype.forEach.call(document.querySelectorAll(".svc-b"),function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-s")===svc))});
+  }
+  function switchSvc(next){
+    if(next===svc) return;
+    svc=next; gen++; busy=false; otpBusy=false; if(timer){clearInterval(timer);timer=null}
+    email=""; seen={}; byId={}; mails=[]; details={}; scanCache={}; activeId=null; curFrame=null; hasMore=false; extraLoaded=false; firstLoad=true; otpKey=null;
+    applySvc();
+    userEl.value=""; histClose();
+    $("addrText").textContent=""; $("count").textContent="0"; setStatus("Idle","off");
+    listEl.innerHTML='<div class="empty">Create an address to start receiving email.</div>';
+    viewEl.innerHTML='<div class="empty">Select an email to read it here.</div>';
+    otpState("idle","Your code will appear here","Generate an address and use it on any website that sends a verification code.");
+    histRender(); syncIdle();
+    try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".svc-b"),function(b){
+    b.addEventListener("click",function(){switchSvc(b.getAttribute("data-s"))});
+  });
+
+  // ---- wiring ----
+  $("rand").addEventListener("click",function(){userEl.value=randomUser(svc==="tmp"?10:12)});
+  $("get").addEventListener("click",start);
+  userEl.addEventListener("keydown",function(e){if(e.key==="Enter")start()});
   $("copyAddr").addEventListener("click",function(){
     var b=this, sp=b.querySelector("span");
     copyText(email).then(function(){b.classList.add("done");sp.textContent="Copied";toast("Address copied");
@@ -565,6 +751,7 @@ pre.txt{margin:0;padding:16px;overflow-wrap:anywhere;white-space:pre-wrap;word-b
   document.addEventListener("visibilitychange",function(){ if(!document.hidden) poll(); });
   setInterval(function(){
     document.querySelectorAll("[data-ago]").forEach(function(n){var a=n.getAttribute("data-ago");if(a)n.textContent=ago(a)});
+    document.querySelectorAll("[data-hago]").forEach(function(n){var a=n.getAttribute("data-hago");if(a)n.textContent=agoIso(Number(a)||a)});
   },30000);
 
   // theme toggle
@@ -578,12 +765,22 @@ pre.txt{margin:0;padding:16px;overflow-wrap:anywhere;white-space:pre-wrap;word-b
     });
   })();
 
+
+  // ---- initial load: pick service from the link / last choice ----
+  var hashRaw="";
+  try{hashRaw=decodeURIComponent((location.hash||"").slice(1)).toLowerCase()}catch(e){}
+  var initSvc="mfs", initAddr=null;
+  try{var sv=localStorage.getItem("svc"); if(sv==="tmp"||sv==="mfs") initSvc=sv}catch(e){}
+  var hm=hashRaw.match(/^([a-z0-9._+-]+)@([a-z0-9.-]+)$/);
+  if(hm&&TMP_DOMAINS.indexOf(hm[2])>-1){initSvc="tmp";initAddr=hm[1]+"@"+hm[2]}
+  else if(hm&&hm[2]===MFS_DOMAIN){initSvc="mfs";initAddr=hm[1]+"@"+MFS_DOMAIN}
+  else if(!hm&&hashRaw&&cleanUser(hashRaw)){initSvc="mfs";initAddr=cleanUser(hashRaw)+"@"+MFS_DOMAIN}
+  svc=initSvc; applySvc();
   otpState("idle","Your code will appear here","Generate an address and use it on any website that sends a verification code.");
-  var h=cleanUser(decodeURIComponent((location.hash||"").slice(1)));
-  histRender();
-  if(!h&&histLoad().length){$("addr").classList.add("pre");$("addr").hidden=false}
-  if(h){userEl.value=h;start()}
+  histRender(); syncIdle();
+  if(initAddr) loadAddr(initAddr);
 })();
+
 </script>
 </body>
 </html>
